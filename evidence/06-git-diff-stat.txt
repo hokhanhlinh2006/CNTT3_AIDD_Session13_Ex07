@@ -1,0 +1,4 @@
+ package-lock.json      |  8 ++++++++
+ server/index.js        |  6 ------
+ src/MyBookingsView.jsx | 31 ++++++++++++-------------------
+ 3 files changed, 20 insertions(+), 25 deletions(-)

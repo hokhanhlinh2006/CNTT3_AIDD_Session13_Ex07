@@ -1,0 +1,10 @@
+Pre-fix live verification:
+Vite status (http://localhost:5190/): 200
+Initial Nam bookings (http://localhost:5191/api/bookings?owner=Nam): 2 [ '1:booked', '2:booked' ]
+Create temp booking: 201
+DELETE /api/bookings/:id (pre-fix): 200 {"ok":true}
+Exists after DELETE?: false
+
+Browser automation check:
+- chrome_devtools MCP: Could not find DevToolsActivePort for chrome
+- playwright / chromium: not found on machine

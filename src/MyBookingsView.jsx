@@ -1,4 +1,5 @@
 import {useCallback, useEffect, useMemo, useState} from 'react';
+import {STATUS_FILTER_OPTIONS, filterBookingsByStatus} from './bookingFilter.js';
 import {formatDateVN} from './date.js';
 
 export default function MyBookingsView() {
@@ -11,14 +12,9 @@ export default function MyBookingsView() {
   const [statusFilter, setStatusFilter] = useState('all');
 
   const visibleBookings = useMemo(
-    () => bookings.filter((booking) => statusFilter === 'all' || booking.status === statusFilter),
-    [statusFilter, loading],
+    () => filterBookingsByStatus(bookings, statusFilter),
+    [bookings, statusFilter],
   );
-
-  const handleDelete = async (bookingId) => {
-    await fetch(`/api/bookings/${bookingId}`, {method: 'DELETE'});
-    await loadBookings();
-  };
 
   const loadBookings = useCallback(async () => {
     setLoading(true);
@@ -78,16 +74,20 @@ export default function MyBookingsView() {
           value={statusFilter}
           onChange={(event) => setStatusFilter(event.target.value)}
         >
-          <option value="all">Tất cả</option>
-          <option value="booked">Đã đặt</option>
-          <option value="cancelled">Đã hủy</option>
+          {STATUS_FILTER_OPTIONS.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
         </select>
       </div>
 
       {loading ? (
         <p className="muted-text">Đang tải lịch đặt...</p>
-      ) : bookings.length === 0 ? (
-        <p className="muted-text">Chưa có lịch đặt nào.</p>
+      ) : visibleBookings.length === 0 ? (
+        <p className="muted-text">
+          {bookings.length === 0 ? 'Chưa có lịch đặt nào.' : 'Không có lịch đặt nào phù hợp.'}
+        </p>
       ) : (
         <div className="card-grid">
           {visibleBookings.map((booking) => {
@@ -105,13 +105,6 @@ export default function MyBookingsView() {
                   </span>
                   {booking.seriesId && <span className="series-badge">Lặp hằng tuần</span>}
                 </div>
-                {!isBooked && (
-                  <div className="card-actions">
-                    <button type="button" className="btn-secondary" onClick={() => handleDelete(booking.id)}>
-                      Xóa
-                    </button>
-                  </div>
-                )}
                 {isBooked && (
                   <div className="card-actions">
                     <button

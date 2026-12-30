@@ -1,0 +1,53 @@
+
+> test
+> node --test
+
+▶ Booking API
+  ✔ creates a single booking and reflects it in bookings and room availability (11.970292ms)
+  ✔ rejects invalid booking payloads with 400 (16.6395ms)
+  ✔ rejects overlapping bookings in the same room but allows adjacent slots and other rooms (16.075041ms)
+  ✔ handles weekly recurring bookings, validation, and partial conflicts (6.683125ms)
+  ✔ cancels a booking by status and frees the slot for re-booking (7.387958ms)
+  ✔ cancels following occurrences in a weekly series (4.307958ms)
+  ✔ returns 404 when cancelling a non-existent booking (0.969083ms)
+  ✔ (1) allows cancelling a booking that starts in the future (3.737792ms)
+  ✔ (2) rejects cancelling a booking that has already started or passed with 409 and Vietnamese message, keeping status booked (4.503334ms)
+  ✔ (3) cancelling following occurrences only cancels unstarted occurrences (2.97075ms)
+  ✔ returns 404 when rescheduling a non-existent booking (1.333792ms)
+  ✔ rejects invalid time ranges when rescheduling with 400 (4.00325ms)
+  ✔ rejects rescheduling a cancelled booking with 409 and keeps original times (3.378583ms)
+  ✔ rejects rescheduling a past or ongoing booking with 409 and keeps original times (4.536916ms)
+✔ Booking API (176.541333ms)
+▶ date helpers
+  ✔ formatDateVN converts YYYY-MM-DD to DD/MM/YYYY (1.23625ms)
+  ✔ formatDateVN handles empty or non-ISO values gracefully (0.088583ms)
+  ✔ addDaysISO adds days across month and year boundaries (0.769667ms)
+  ✔ generateWeeklyDates returns weekly ISO dates for the given week count (0.464334ms)
+  ✔ isBookingNotStarted checks future date and same-day start time (0.089625ms)
+  ✔ isValidTimeRange validates HH:MM format and endTime > startTime (0.157208ms)
+  ✔ reads the current time as Vietnam time on any machine (0.112584ms)
+✔ date helpers (3.592541ms)
+▶ Status filter and non-destructive cancellation regression
+  ✔ provides exactly 3 status filter options: Tất cả, Đã đặt, Đã hủy (1.233875ms)
+  ✔ filters bookings by status, handles empty results, and reflects status updates immediately (0.158208ms)
+  ✔ MyBookingsView includes bookings in useMemo deps, checks visibleBookings.length, and has no delete UI (0.3435ms)
+  ▶ API non-deletion and reload persistence
+    ✔ returns 404 for DELETE /api/bookings/:id and preserves cancelled bookings on reload (15.983916ms)
+  ✔ API non-deletion and reload persistence (119.372209ms)
+✔ Status filter and non-destructive cancellation regression (121.85925ms)
+▶ Booking API safety
+  ✔ answers 400 and stays alive on broken JSON (16.092291ms)
+  ✔ rejects a title made of spaces only (4.532375ms)
+  ✔ rejects a date that does not exist (3.750875ms)
+  ✔ rejects a room that does not exist (4.845417ms)
+  ✔ moves a booking to a free time (7.941041ms)
+  ✔ refuses to move a booking onto another one (7.521833ms)
+✔ Booking API safety (139.820709ms)
+ℹ tests 31
+ℹ suites 5
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 243.038541
